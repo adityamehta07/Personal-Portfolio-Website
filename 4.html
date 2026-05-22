@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditya Mehta — CSE @ VIT Vellore</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #060810;
+    --bg2: #0d0f1a;
+    --accent: #00ffe0;
+    --accent2: #ff3c6e;
+    --accent3: #7b61ff;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --border: rgba(255,255,255,0.07);
+    --card: rgba(255,255,255,0.03);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* ── CANVAS BG ── */
+  #cse-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ── STARBURST CURSOR ── */
+  #cursor-starburst {
+    position: fixed; top: 0; left: 0;
+    width: 48px; height: 48px;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    will-change: transform;
+  }
+  #cursor-starburst svg {
+    width: 100%; height: 100%;
+    animation: burst-spin 4s linear infinite;
+  }
+  #cursor-starburst.fast svg { animation-duration: 0.45s; }
+  .burst-line { stroke: #fff; stroke-width: 2; stroke-linecap: round; transform-origin: 24px 24px; }
+  @keyframes burst-spin { to { transform: rotate(360deg); } }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(6,8,16,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.1em; color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-family: 'Space Mono', monospace; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 0 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 900px; }
+  .hero-tag {
+    font-family: 'Space Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem;
+  }
+  .hero-tag::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--accent); }
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    line-height: 0.95; letter-spacing: 0.02em; margin-bottom: 1.5rem;
+  }
+  .glitch { position: relative; display: inline-block; color: #fff; }
+  .glitch::before, .glitch::after { content: attr(data-text); position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .glitch::before { color: var(--accent); animation: glitch1 3.5s infinite; clip-path: polygon(0 0,100% 0,100% 35%,0 35%); }
+  .glitch::after  { color: var(--accent2); animation: glitch2 3.5s infinite; clip-path: polygon(0 65%,100% 65%,100% 100%,0 100%); }
+  @keyframes glitch1 { 0%,90%,100%{transform:translate(0)} 92%{transform:translate(-3px,1px)} 94%{transform:translate(3px,-1px)} 96%{transform:translate(-2px,2px)} }
+  @keyframes glitch2 { 0%,90%,100%{transform:translate(0)} 92%{transform:translate(3px,1px)}  94%{transform:translate(-3px,-1px)} 96%{transform:translate(2px,2px)} }
+  .hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 540px; margin-bottom: 2.5rem; line-height: 1.7; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    font-family: 'Space Mono', monospace; font-size: 0.78rem; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 0.8rem 1.8rem; border: 1px solid var(--accent);
+    color: var(--accent); text-decoration: none; background: transparent;
+    transition: all 0.2s; position: relative; overflow: hidden;
+  }
+  .btn::before { content: ''; position: absolute; inset: 0; background: var(--accent); transform: translateX(-101%); transition: transform 0.25s; z-index: -1; }
+  .btn:hover { color: var(--bg); }
+  .btn:hover::before { transform: translateX(0); }
+  .btn-ghost { border-color: var(--border); color: var(--muted); }
+  .btn-ghost::before { background: rgba(255,255,255,0.05); }
+  .btn-ghost:hover { color: var(--text); }
+
+  /* ── SECTIONS ── */
+  section { padding: 7rem 4rem; position: relative; z-index: 1; }
+  section:nth-child(even) { background: rgba(13,15,26,0.85); }
+
+  .section-label {
+    font-family: 'Space Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-label::before { content: ''; width: 20px; height: 1px; background: var(--accent); }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem,5vw,4.5rem); line-height: 1; letter-spacing: 0.03em; margin-bottom: 3rem; }
+
+  /* ── ABOUT ── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text p { color: var(--muted); margin-bottom: 1rem; line-height: 1.8; }
+  .about-text p strong { color: var(--text); }
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stat-card { background: var(--card); border: 1px solid var(--border); padding: 1.5rem; position: relative; overflow: hidden; }
+  .stat-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--accent); }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; color: var(--accent); line-height: 1; margin-bottom: 0.3rem; }
+  .stat-label { font-family: 'Space Mono', monospace; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+
+  /* ── SKILLS ── */
+  .skills-block { margin-bottom: 2.5rem; }
+  .skills-block-title { font-family: 'Space Mono', monospace; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+  .skills-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag { font-family: 'Space Mono', monospace; font-size: 0.72rem; padding: 0.4rem 0.9rem; border: 1px solid var(--border); color: var(--text); background: var(--card); letter-spacing: 0.06em; transition: all 0.2s; }
+  .tag:hover { border-color: var(--accent); color: var(--accent); background: rgba(0,255,224,0.05); }
+
+  /* ── PROJECTS ── */
+  .projects-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+  .project-card { background: var(--card); border: 1px solid var(--border); padding: 1.8rem; position: relative; overflow: hidden; transition: border-color 0.2s, transform 0.2s; }
+  .project-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+  .project-card:hover { border-color: rgba(0,255,224,0.2); transform: translateY(-4px); }
+  .project-card:hover::after { transform: scaleX(1); }
+  .project-num { font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--accent); letter-spacing: 0.15em; margin-bottom: 1rem; }
+  .project-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 0.05em; margin-bottom: 0.6rem; line-height: 1.1; }
+  .project-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.2rem; }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .stack-tag { font-family: 'Space Mono', monospace; font-size: 0.6rem; padding: 0.2rem 0.6rem; background: rgba(0,255,224,0.07); color: var(--accent); border: 1px solid rgba(0,255,224,0.2); letter-spacing: 0.08em; }
+
+  /* ── EDUCATION ── */
+  .edu-item { display: flex; gap: 2rem; padding: 2rem 0; border-bottom: 1px solid var(--border); }
+  .edu-year { font-family: 'Space Mono', monospace; font-size: 0.72rem; color: var(--accent); letter-spacing: 0.1em; min-width: 100px; padding-top: 0.25rem; }
+  .edu-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.04em; margin-bottom: 0.3rem; }
+  .edu-sub { font-size: 0.88rem; color: var(--muted); }
+
+  /* ── CONTACT ── */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.5rem; border: 1px solid var(--border); background: var(--card); text-decoration: none; color: var(--text); font-family: 'Space Mono', monospace; font-size: 0.78rem; letter-spacing: 0.08em; transition: all 0.2s; }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); background: rgba(0,255,224,0.04); }
+  .contact-link span.icon { color: var(--accent); font-size: 1rem; }
+  .contact-tagline { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2rem,4vw,3.5rem); line-height: 1.1; letter-spacing: 0.03em; margin-bottom: 1.5rem; }
+  .contact-tagline em { color: var(--accent); font-style: normal; }
+
+  /* ── FOOTER ── */
+  footer { padding: 2rem 4rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
+  footer p { font-family: 'Space Mono', monospace; font-size: 0.68rem; color: var(--muted); letter-spacing: 0.1em; }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    section { padding: 5rem 2rem; }
+    .hero { padding: 0 2rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    footer { padding: 2rem; flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="cse-bg"></canvas>
+
+<!-- ── STARBURST CURSOR ── -->
+<div id="cursor-starburst">
+  <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line class="burst-line" x1="24" y1="4"  x2="24" y2="12"/>
+    <line class="burst-line" x1="24" y1="36" x2="24" y2="44"/>
+    <line class="burst-line" x1="4"  y1="24" x2="12" y2="24"/>
+    <line class="burst-line" x1="36" y1="24" x2="44" y2="24"/>
+    <line class="burst-line" x1="9.37"  y1="9.37"  x2="15.09" y2="15.09"/>
+    <line class="burst-line" x1="32.91" y1="32.91" x2="38.63" y2="38.63"/>
+    <line class="burst-line" x1="38.63" y1="9.37"  x2="32.91" y2="15.09"/>
+    <line class="burst-line" x1="15.09" y1="32.91" x2="9.37"  y2="38.63"/>
+    <circle cx="24" cy="24" r="2.5" fill="#fff"/>
+  </svg>
+</div>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">AS</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">First Year · B.Tech CSE · VIT Vellore</div>
+    <h1 class="hero-name">
+      <span class="glitch" data-text="ADITYA">ADITYA</span><br>
+      <span class="glitch" data-text="MEHTA">MEHTA</span>
+    </h1>
+    <p class="hero-sub">Computer Science undergrad building things one commit at a time. Passionate about <strong>algorithms</strong>, <strong>systems programming</strong>, and turning caffeine into code.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn">View Projects</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="section-label">01 — About</div>
+  <h2 class="section-title reveal">WHO I AM</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>Hey! I'm <strong>Aditya Mehta</strong>, a first-year Computer Science student at VIT, Vellore. I write code, break things, and occasionally fix them.</p>
+      <p>I'm currently exploring <strong>data structures &amp; algorithms</strong>, competitive programming, and building beginner-level projects that solve real problems. My goal is to crack a solid SWE internship by third year.</p>
+      <p>When I'm not coding, I'm probably reading about operating systems, grinding LeetCode, or losing at chess online.</p>
+    </div>
+    <div class="stats-grid reveal">
+      <div class="stat-card"><div class="stat-num">9.1</div><div class="stat-label">CGPA — Sem 1</div></div>
+      <div class="stat-card"><div class="stat-num">120+</div><div class="stat-label">LeetCode Problems</div></div>
+      <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Hackathons</div></div>
+      <div class="stat-card"><div class="stat-num">6</div><div class="stat-label">Projects Built</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <div class="section-label">02 — Skills</div>
+  <h2 class="section-title reveal">TECH STACK</h2>
+  <div class="skills-block reveal">
+    <div class="skills-block-title">Languages</div>
+    <div class="skills-tags">
+      <span class="tag">C++</span><span class="tag">Python</span><span class="tag">C</span><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span>
+    </div>
+  </div>
+  <div class="skills-block reveal">
+    <div class="skills-block-title">Frameworks &amp; Libraries</div>
+    <div class="skills-tags">
+      <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">STL</span>
+    </div>
+  </div>
+  <div class="skills-block reveal">
+    <div class="skills-block-title">CS Fundamentals</div>
+    <div class="skills-tags">
+      <span class="tag">Data Structures</span><span class="tag">Algorithms</span><span class="tag">OOP</span><span class="tag">OS Basics</span><span class="tag">DBMS</span>
+    </div>
+  </div>
+  <div class="skills-block reveal">
+    <div class="skills-block-title">Tools</div>
+    <div class="skills-tags">
+      <span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span><span class="tag">Linux</span><span class="tag">Figma</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section id="projects">
+  <div class="section-label">03 — Projects</div>
+  <h2 class="section-title reveal">WHAT I'VE BUILT</h2>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-num">001</div>
+      <div class="project-title">Password Manager</div>
+      <p class="project-desc">A CLI tool built in C++ to securely store, retrieve, and manage passwords using Caesar cipher encryption.</p>
+      <div class="project-stack"><span class="stack-tag">C++</span><span class="stack-tag">File I/O</span><span class="stack-tag">Encryption</span></div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-num">002</div>
+      <div class="project-title">Student Grade Tracker</div>
+      <p class="project-desc">A Python app to input, store, and calculate grades for multiple subjects. Generates a simple performance report.</p>
+      <div class="project-stack"><span class="stack-tag">Python</span><span class="stack-tag">CSV</span><span class="stack-tag">Pandas</span></div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-num">003</div>
+      <div class="project-title">Expense Splitter</div>
+      <p class="project-desc">A web app that splits bills fairly among friends — handles unequal splits and generates settlement summaries.</p>
+      <div class="project-stack"><span class="stack-tag">HTML/CSS</span><span class="stack-tag">JavaScript</span><span class="stack-tag">LocalStorage</span></div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-num">004</div>
+      <div class="project-title">DSA Visualiser</div>
+      <p class="project-desc">An interactive web tool that animates sorting algorithms (bubble, merge, quick) step by step to aid learning.</p>
+      <div class="project-stack"><span class="stack-tag">React</span><span class="stack-tag">CSS Animations</span><span class="stack-tag">Algorithms</span></div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-num">005</div>
+      <div class="project-title">Mini Shell</div>
+      <p class="project-desc">A basic Unix-like shell written in C that supports piping, redirection, and background processes.</p>
+      <div class="project-stack"><span class="stack-tag">C</span><span class="stack-tag">POSIX</span><span class="stack-tag">Fork/Exec</span></div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-num">006</div>
+      <div class="project-title">Campus Lost &amp; Found</div>
+      <p class="project-desc">A full-stack portal for VIT Vellore students to report and claim lost items. Built during a 24-hour hackathon.</p>
+      <div class="project-stack"><span class="stack-tag">Node.js</span><span class="stack-tag">Express</span><span class="stack-tag">MongoDB</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EDUCATION ── -->
+<section id="education">
+  <div class="section-label">04 — Education</div>
+  <h2 class="section-title reveal">ACADEMIC TIMELINE</h2>
+  <div class="edu-item reveal">
+    <div class="edu-year">2024 — Present</div>
+    <div>
+      <div class="edu-title">B.Tech — Computer Science &amp; Engineering</div>
+      <div class="edu-sub">Vellore Institute of Technology(VIT), Vellore · CGPA: 8.8</div>
+    </div>
+  </div>
+  <div class="edu-item reveal">
+    <div class="edu-year">2022 — 2024</div>
+    <div>
+      <div class="edu-title">Class XII — Science (PCM + CS)</div>
+      <div class="edu-sub">Kendriya Vidyalaya Masjid Moth, New Delhi · 91%</div>
+    </div>
+  </div>
+  <div class="edu-item reveal">
+    <div class="edu-year">Until 2022</div>
+    <div>
+      <div class="edu-title">Class X — CBSE</div>
+      <div class="edu-sub">Kendriya Vidyalaya Masjid Moth, New Delhi · 89%</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="section-label">05 — Contact</div>
+  <div class="contact-grid">
+    <div>
+      <h2 class="contact-tagline reveal">LET'S BUILD SOMETHING <em>TOGETHER.</em></h2>
+      <p class="reveal" style="color:var(--muted);font-size:0.9rem;line-height:1.8;">Open to collaboration, internships, and interesting side projects. My inbox is always open — even if it's just to talk DSA.</p>
+    </div>
+    <div class="contact-links reveal">
+      <a href="mailto:aditya.mehta2025@vit.ac.in" class="contact-link"><span class="icon">✉</span> aditya.mehta@vit.ac.in</a>
+      <a href="https://github.com/adityamehta07" class="contact-link" target="_blank"><span class="icon">⌥</span> github.com/adityamehta07</a>
+      <a href="https://www.linkedin.com/in/aditya-mehta-102433367/" class="contact-link" target="_blank"><span class="icon">◈</span> linkedin.com/in/aditya-mehta-102433367/</a>
+      <a href="https://leetcode.com/u/47Xu5UsQFv/" class="contact-link" target="_blank"><span class="icon">◎</span> leetcode.com/47Xu5UsQFv/</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Aditya Mehta · VIT Vellore</p>
+  <p>Designed &amp; Built by Aditya Mehta</p>
+</footer>
+
+<script>
+// ════════════════════════════════════════════════════════
+//  CSE BACKGROUND — 6 distinct algorithm visualisations
+// ════════════════════════════════════════════════════════
+(function () {
+  const canvas = document.getElementById('cse-bg');
+  const ctx = canvas.getContext('2d');
+  let W, H, frame = 0;
+
+  const TEAL   = '#00ffe0';
+  const PINK   = '#ff3c6e';
+  const PURPLE = '#7b61ff';
+  const GOLD   = '#ffd166';
+  const WHITE  = '#e8e8f0';
+
+  function rgba(hex, a) {
+    const r = parseInt(hex.slice(1,3),16);
+    const g = parseInt(hex.slice(3,5),16);
+    const b = parseInt(hex.slice(5,7),16);
+    return `rgba(${r},${g},${b},${a})`;
+  }
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // ─────────────────────────────────────────────────────
+  // 1. BUBBLE SORT  — bottom-left, full-width bars
+  // ─────────────────────────────────────────────────────
+  const BS = {
+    arr: [], n: 22, i: 0, j: 0, sorted: 0,
+    timer: 0, delay: 18,
+    reset() {
+      this.arr = Array.from({length: this.n}, (_, k) => ({
+        val: 0.15 + (k / this.n) * 0.82,
+        col: TEAL
+      }));
+      // shuffle
+      for (let k = this.arr.length-1; k > 0; k--) {
+        const r = Math.floor(Math.random()*(k+1));
+        [this.arr[k], this.arr[r]] = [this.arr[r], this.arr[k]];
+      }
+      this.i = 0; this.j = 0; this.sorted = 0;
+      this.arr.forEach(b => b.col = TEAL);
+    },
+    step() {
+      this.timer++;
+      if (this.timer < this.delay) return;
+      this.timer = 0;
+      const a = this.arr;
+      const lim = this.n - 1 - this.sorted;
+      a.forEach((b, idx) => {
+        b.col = idx >= this.n - this.sorted ? GOLD : TEAL;
+      });
+      if (this.j < lim) {
+        a[this.j].col = PINK;
+        a[this.j+1].col = PINK;
+        if (a[this.j].val > a[this.j+1].val) {
+          [a[this.j], a[this.j+1]] = [a[this.j+1], a[this.j]];
+        }
+        this.j++;
+      } else {
+        a[this.n-1-this.sorted].col = GOLD;
+        this.sorted++;
+        this.j = 0;
+        if (this.sorted >= this.n) {
+          a.forEach(b => b.col = GOLD);
+          setTimeout(() => this.reset(), 1200);
+        }
+      }
+    },
+    draw() {
+      this.step();
+      const ox = 20, oy = H - 16;
+      const totalW = Math.min(W * 0.38, 320);
+      const bw = (totalW / this.n) - 2;
+      ctx.save();
+      // label
+      ctx.font = '9px "Space Mono", monospace';
+      ctx.fillStyle = rgba(TEAL, 0.35);
+      ctx.fillText('BUBBLE SORT', ox, oy - Math.max(...this.arr.map(b=>b.val)) * 120 - 12);
+      this.arr.forEach((b, i) => {
+        const h = b.val * 120;
+        const x = ox + i * (bw + 2);
+        ctx.globalAlpha = 0.55;
+        ctx.fillStyle = b.col;
+        ctx.fillRect(x, oy - h, bw, h);
+        ctx.globalAlpha = 0.12;
+        ctx.strokeStyle = b.col;
+        ctx.strokeRect(x, oy - h, bw, h);
+      });
+      ctx.globalAlpha = 1;
+      ctx.restore();
+    }
+  };
+  BS.reset();
+
+  // ─────────────────────────────────────────────────────
+  // 2. LINKED LIST traversal — top-left
+  // ─────────────────────────────────────────────────────
+  const LL = {
+    nodes: [], ptr: 0, timer: 0, delay: 55,
+    reset() {
+      this.nodes = Array.from({length: 8}, (_, i) => ({
+        val: Math.floor(Math.random()*90)+10,
+        x: 60 + i*88,
+        y: 90,
+        active: false,
+        visited: false,
+      }));
+      this.ptr = 0;
+      this.nodes.forEach(n => { n.active = false; n.visited = false; });
+    },
+    step() {
+      this.timer++;
+      if (this.timer < this.delay) return;
+      this.timer = 0;
+      if (this.ptr < this.nodes.length) {
+        if (this.ptr > 0) { this.nodes[this.ptr-1].active = false; this.nodes[this.ptr-1].visited = true; }
+        this.nodes[this.ptr].active = true;
+        this.ptr++;
+      } else {
+        setTimeout(() => { this.reset(); }, 900);
+      }
+    },
+    draw() {
+      this.step();
+      const ns = this.nodes;
+      ctx.save();
+      ctx.font = '9px "Space Mono", monospace';
+      ctx.fillStyle = rgba(PURPLE, 0.35);
+      ctx.fillText('LINKED LIST', 56, 58);
+
+      ns.forEach((n, i) => {
+        const col = n.active ? PINK : n.visited ? PURPLE : rgba(PURPLE, 0.4);
+        const alpha = n.active ? 0.85 : n.visited ? 0.55 : 0.28;
+
+        // box
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = col;
+        ctx.lineWidth = n.active ? 1.5 : 1;
+        ctx.strokeRect(n.x - 22, n.y - 18, 44, 36);
+        ctx.fillStyle = n.active ? rgba(PINK, 0.12) : rgba(PURPLE, 0.06);
+        ctx.fillRect(n.x - 22, n.y - 18, 44, 36);
+        // pointer divider
+        ctx.beginPath();
+        ctx.moveTo(n.x + 10, n.y - 18);
+        ctx.lineTo(n.x + 10, n.y + 18);
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+        // val
+        ctx.fillStyle = n.active ? PINK : WHITE;
+        ctx.font = `bold ${n.active ? 11 : 10}px "Space Mono", monospace`;
+        ctx.textAlign = 'center';
+        ctx.fillText(n.val, n.x - 6, n.y + 4);
+        // arrow
+        if (i < ns.length - 1) {
+          const ax = n.x + 22, ay = n.y;
+          const bx = ns[i+1].x - 22, by = ay;
+          ctx.beginPath();
+          ctx.moveTo(ax, ay);
+          ctx.lineTo(bx - 6, by);
+          ctx.strokeStyle = rgba(PURPLE, 0.4);
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          // arrowhead
+          ctx.beginPath();
+          ctx.moveTo(bx, by);
+          ctx.lineTo(bx-7, by-4);
+          ctx.lineTo(bx-7, by+4);
+          ctx.fillStyle = rgba(PURPLE, 0.4);
+          ctx.fill();
+        } else {
+          // NULL label
+          ctx.font = '8px "Space Mono", monospace';
+          ctx.fillStyle = rgba(PURPLE, 0.4);
+          ctx.textAlign = 'left';
+          ctx.fillText('NULL', n.x + 16, n.y + 4);
+        }
+        ctx.textAlign = 'left';
+        ctx.globalAlpha = 1;
+      });
+
+      // HEAD label
+      ctx.globalAlpha = 0.45;
+      ctx.fillStyle = PURPLE;
+      ctx.font = '8px "Space Mono", monospace';
+      ctx.fillText('HEAD', ns[0].x - 22, ns[0].y - 26);
+      // pointer arrow
+      ctx.beginPath();
+      ctx.moveTo(ns[0].x, ns[0].y - 22);
+      ctx.lineTo(ns[0].x, ns[0].y - 18);
+      ctx.strokeStyle = PURPLE;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.globalAlpha = 1;
+      ctx.restore();
+    }
+  };
+  LL.reset();
+
+  // ─────────────────────────────────────────────────────
+  // 3. BINARY SEARCH TREE — top-right
+  // ─────────────────────────────────────────────────────
+  const BST = {
+    nodes: [
+      {v:50, x:0.80, y:0.07, px:null, py:null},
+      {v:30, x:0.73, y:0.14, px:0.80, py:0.07},
+      {v:70, x:0.87, y:0.14, px:0.80, py:0.07},
+      {v:20, x:0.69, y:0.21, px:0.73, py:0.14},
+      {v:40, x:0.77, y:0.21, px:0.73, py:0.14},
+      {v:60, x:0.83, y:0.21, px:0.87, py:0.14},
+      {v:80, x:0.91, y:0.21, px:0.87, py:0.14},
+      {v:15, x:0.66, y:0.28, px:0.69, py:0.21},
+      {v:25, x:0.72, y:0.28, px:0.69, py:0.21},
+    ],
+    active: -1, timer: 0, seq: [], seqIdx: 0,
+    init() {
+      // inorder: 15,20,25,30,40,50,60,70,80
+      this.seq = [7,3,8,1,4,0,5,2,6];
+      this.seqIdx = 0; this.active = -1;
+    },
+    step() {
+      this.timer++;
+      if (this.timer % 50 !== 0) return;
+      this.active = this.seq[this.seqIdx % this.seq.length];
+      this.seqIdx++;
+    },
+    draw() {
+      this.step();
+      ctx.save();
+      ctx.font = '9px "Space Mono", monospace';
+      ctx.fillStyle = rgba(GOLD, 0.3);
+      ctx.fillText('BINARY SEARCH TREE', W * 0.64, H * 0.045);
+
+      this.nodes.forEach((n, i) => {
+        const nx = W * n.x, ny = H * n.y;
+        // edge to parent
+        if (n.px !== null) {
+          ctx.beginPath();
+          ctx.moveTo(nx, ny);
+          ctx.lineTo(W * n.px, H * n.py);
+          ctx.strokeStyle = rgba(GOLD, 0.22);
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+        // circle
+        const isActive = i === this.active;
+        const r = isActive ? 18 : 14;
+        ctx.beginPath();
+        ctx.arc(nx, ny, r, 0, Math.PI*2);
+        ctx.globalAlpha = isActive ? 0.85 : 0.38;
+        ctx.fillStyle = isActive ? rgba(GOLD, 0.22) : rgba(GOLD, 0.06);
+        ctx.fill();
+        ctx.strokeStyle = isActive ? GOLD : rgba(GOLD, 0.4);
+        ctx.lineWidth = isActive ? 1.5 : 0.8;
+        ctx.stroke();
+        // value
+        ctx.fillStyle = isActive ? GOLD : rgba(GOLD, 0.65);
+        ctx.font = `${isActive ? 'bold ' : ''}${isActive ? 10 : 9}px "Space Mono", monospace`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.globalAlpha = isActive ? 1 : 0.55;
+        ctx.fillText(n.v, nx, ny);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.globalAlpha = 1;
+      });
+      ctx.restore();
+    }
+  };
+  BST.init();
+
+  // ─────────────────────────────────────────────────────
+  // 4. STACK push/pop — right side
+  // ─────────────────────────────────────────────────────
+  const STACK = {
+    items: [], maxSize: 6, timer: 0, delay: 90,
+    mode: 'push', // or 'pop'
+    init() { this.items = []; this.mode = 'push'; },
+    step() {
+      this.timer++;
+      if (this.timer < this.delay) return;
+      this.timer = 0;
+      if (this.mode === 'push') {
+        if (this.items.length < this.maxSize) {
+          this.items.push(Math.floor(Math.random()*99)+1);
+        } else { this.mode = 'pop'; }
+      } else {
+        if (this.items.length > 0) {
+          this.items.pop();
+        } else { this.mode = 'push'; }
+      }
+    },
+    draw() {
+      this.step();
+      const bw = 68, bh = 28, ox = W - 110, oy = H * 0.55;
+      ctx.save();
+      ctx.font = '9px "Space Mono", monospace';
+      ctx.fillStyle = rgba(TEAL, 0.35);
+      ctx.textAlign = 'center';
+      ctx.fillText('STACK', ox, oy + 16);
+      // base line
+      ctx.globalAlpha = 0.25;
+      ctx.strokeStyle = TEAL;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(ox - bw/2 - 6, oy);
+      ctx.lineTo(ox + bw/2 + 6, oy);
+      ctx.stroke();
+      // side walls
+      ctx.beginPath();
+      ctx.moveTo(ox - bw/2 - 6, oy);
+      ctx.lineTo(ox - bw/2 - 6, oy - this.maxSize*bh - 10);
+      ctx.moveTo(ox + bw/2 + 6, oy);
+      ctx.lineTo(ox + bw/2 + 6, oy - this.maxSize*bh - 10);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      this.items.forEach((val, i) => {
+        const isTop = i === this.items.length - 1;
+        const by = oy - (i+1)*bh;
+        ctx.globalAlpha = 0.15 + (i / this.maxSize) * 0.35;
+        ctx.fillStyle = isTop ? PINK : TEAL;
+        ctx.fillRect(ox - bw/2, by, bw, bh - 2);
+        ctx.globalAlpha = isTop ? 0.9 : 0.5;
+        ctx.strokeStyle = isTop ? PINK : TEAL;
+        ctx.lineWidth = isTop ? 1.2 : 0.7;
+        ctx.strokeRect(ox - bw/2, by, bw, bh - 2);
+        ctx.fillStyle = isTop ? PINK : WHITE;
+        ctx.font = `${isTop ? 'bold ' : ''}10px "Space Mono", monospace`;
+        ctx.textAlign = 'center';
+        ctx.fillText(val, ox, by + bh/2 + 4);
+      });
+
+      // TOP label + arrow
+      if (this.items.length > 0) {
+        const topY = oy - this.items.length * bh + bh/2;
+        ctx.globalAlpha = 0.7;
+        ctx.fillStyle = PINK;
+        ctx.font = '8px "Space Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText('← TOP', ox + bw/2 + 10, topY + 4);
+        // mode indicator
+        ctx.fillStyle = this.mode === 'push' ? TEAL : PINK;
+        ctx.font = '8px "Space Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(this.mode === 'push' ? '▼ PUSH' : '▲ POP', ox, oy - this.maxSize*bh - 18);
+      }
+      ctx.globalAlpha = 1;
+      ctx.textAlign = 'left';
+      ctx.restore();
+    }
+  };
+  STACK.init();
+
+  // ─────────────────────────────────────────────────────
+  // 5. HASH TABLE — center-right, mid-screen
+  // ─────────────────────────────────────────────────────
+  const HASH = {
+    slots: 7,
+    buckets: [],
+    timer: 0, delay: 80,
+    activeSlot: -1,
+    init() {
+      this.buckets = Array.from({length: this.slots}, () => []);
+    },
+    hashFn(k) { return k % this.slots; },
+    step() {
+      this.timer++;
+      if (this.timer < this.delay) return;
+      this.timer = 0;
+      const key = Math.floor(Math.random()*99)+1;
+      this.activeSlot = this.hashFn(key);
+      const b = this.buckets[this.activeSlot];
+      if (b.length < 2) b.push(key);
+      else { b.shift(); b.push(key); }
+    },
+    draw() {
+      this.step();
+      const ox = W * 0.62, oy = H * 0.42;
+      const slotH = 26, slotW = 52;
+      ctx.save();
+      ctx.font = '9px "Space Mono", monospace';
+      ctx.fillStyle = rgba(PINK, 0.3);
+      ctx.fillText('HASH TABLE', ox - 10, oy - 16);
+
+      this.buckets.forEach((b, i) => {
+        const isActive = i === this.activeSlot;
+        const sy = oy + i * (slotH + 4);
+        // index box
+        ctx.globalAlpha = isActive ? 0.75 : 0.35;
+        ctx.strokeStyle = isActive ? PINK : rgba(WHITE, 0.3);
+        ctx.lineWidth = isActive ? 1.2 : 0.7;
+        ctx.fillStyle = isActive ? rgba(PINK, 0.12) : rgba(WHITE, 0.03);
+        ctx.fillRect(ox, sy, slotW, slotH);
+        ctx.strokeRect(ox, sy, slotW, slotH);
+        ctx.fillStyle = isActive ? PINK : rgba(WHITE, 0.5);
+        ctx.font = `${isActive ? 'bold ' : ''}9px "Space Mono", monospace`;
+        ctx.textAlign = 'center';
+        ctx.fillText(`[${i}]`, ox + slotW/2, sy + slotH/2 + 3);
+
+        // chain
+        b.forEach((val, j) => {
+          const cx2 = ox + slotW + 10 + j * 58;
+          ctx.fillStyle = rgba(PINK, isActive ? 0.15 : 0.05);
+          ctx.strokeStyle = isActive ? rgba(PINK, 0.7) : rgba(WHITE, 0.2);
+          ctx.lineWidth = 0.8;
+          ctx.fillRect(cx2, sy, 46, slotH);
+          ctx.strokeRect(cx2, sy, 46, slotH);
+          ctx.fillStyle = isActive ? WHITE : rgba(WHITE, 0.45);
+          ctx.font = `9px "Space Mono", monospace`;
+          ctx.fillText(val, cx2 + 23, sy + slotH/2 + 3);
+          // arrow from slot/prev
+          ctx.beginPath();
+          const ax = j === 0 ? ox + slotW : cx2 - 10;
+          ctx.moveTo(ax, sy + slotH/2);
+          ctx.lineTo(cx2, sy + slotH/2);
+          ctx.strokeStyle = isActive ? rgba(PINK, 0.6) : rgba(WHITE, 0.2);
+          ctx.stroke();
+        });
+      });
+      ctx.textAlign = 'left';
+      ctx.globalAlpha = 1;
+      ctx.restore();
+    }
+  };
+  HASH.init();
+
+  // ─────────────────────────────────────────────────────
+  // 6. MATRIX multiply animation — center, faded
+  // ─────────────────────────────────────────────────────
+  const MAT = {
+    size: 4,
+    A: [], B: [], C: [],
+    activeR: 0, activeC: 0, timer: 0, delay: 22,
+    init() {
+      this.A = Array.from({length: this.size}, () =>
+        Array.from({length: this.size}, () => Math.floor(Math.random()*9)+1));
+      this.B = Array.from({length: this.size}, () =>
+        Array.from({length: this.size}, () => Math.floor(Math.random()*9)+1));
+      this.C = Array.from({length: this.size}, () => Array(this.size).fill(0));
+      this.activeR = 0; this.activeC = 0;
+    },
+    step() {
+      this.timer++;
+      if (this.timer < this.delay) return;
+      this.timer = 0;
+      const r = this.activeR, c = this.activeC;
+      this.C[r][c] = 0;
+      for (let k = 0; k < this.size; k++) this.C[r][c] += this.A[r][k] * this.B[k][c];
+      this.activeC++;
+      if (this.activeC >= this.size) { this.activeC = 0; this.activeR++; }
+      if (this.activeR >= this.size) {
+        setTimeout(() => this.init(), 1200);
+      }
+    },
+    drawMat(mat, ox, oy, activeR, activeC, col, label) {
+      const cs = 26, n = this.size;
+      ctx.font = '8px "Space Mono", monospace';
+      ctx.fillStyle = rgba(col, 0.35);
+      ctx.fillText(label, ox, oy - 8);
+      // bracket lines
+      ctx.strokeStyle = rgba(col, 0.25);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(ox-4, oy); ctx.lineTo(ox-8, oy); ctx.lineTo(ox-8, oy+n*cs); ctx.lineTo(ox-4, oy+n*cs); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(ox+n*cs+4, oy); ctx.lineTo(ox+n*cs+8, oy); ctx.lineTo(ox+n*cs+8, oy+n*cs); ctx.lineTo(ox+n*cs+4, oy+n*cs); ctx.stroke();
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          const isAct = r === activeR && c === activeC;
+          ctx.globalAlpha = isAct ? 0.9 : 0.3;
+          ctx.fillStyle = isAct ? rgba(col, 0.25) : 'transparent';
+          if (isAct) ctx.fillRect(ox+c*cs, oy+r*cs, cs, cs);
+          ctx.fillStyle = isAct ? col : rgba(col, 0.5);
+          ctx.font = `${isAct ? 'bold ' : ''}9px "Space Mono", monospace`;
+          ctx.textAlign = 'center';
+          ctx.fillText(mat[r][c] || 0, ox + c*cs + cs/2, oy + r*cs + cs/2 + 3);
+        }
+      }
+      ctx.textAlign = 'left';
+      ctx.globalAlpha = 1;
+    },
+    draw() {
+      this.step();
+      const ox = W * 0.30, oy = H * 0.38;
+      ctx.save();
+      ctx.globalAlpha = 0.7;
+      this.drawMat(this.A, ox,        oy, this.activeR, -1,          TEAL,   'A[][]');
+      // × sign
+      ctx.font = '16px "Space Mono"';
+      ctx.fillStyle = rgba(WHITE, 0.2);
+      ctx.textAlign = 'center';
+      ctx.fillText('×', ox + this.size*26 + 14, oy + this.size*26/2 + 5);
+      this.drawMat(this.B, ox+this.size*26+26, oy, -1, this.activeC, PURPLE, 'B[][]');
+      // = sign
+      ctx.fillText('=', ox + this.size*26*2 + 46, oy + this.size*26/2 + 5);
+      this.drawMat(this.C, ox+this.size*26*2+58, oy, this.activeR, this.activeC, PINK, 'C[][]');
+      ctx.restore();
+    }
+  };
+  MAT.init();
+
+  // ─────────────────────────────────────────────────────
+  // 7. BINARY COUNTER (top center) — classic binary rep
+  // ─────────────────────────────────────────────────────
+  const COUNTER = {
+    val: 0, timer: 0, delay: 28, bits: 8,
+    draw() {
+      this.timer++;
+      if (this.timer >= this.delay) { this.timer = 0; this.val = (this.val+1) % 256; }
+      const ox = W/2 - 80, oy = 52;
+      ctx.save();
+      ctx.font = '8px "Space Mono", monospace';
+      ctx.fillStyle = rgba(TEAL, 0.3);
+      ctx.fillText('BINARY COUNTER', ox - 10, oy - 14);
+      for (let b = 0; b < this.bits; b++) {
+        const bit = (this.val >> (7-b)) & 1;
+        const bx = ox + b * 22;
+        ctx.globalAlpha = bit ? 0.85 : 0.2;
+        ctx.fillStyle = bit ? TEAL : rgba(WHITE, 0.2);
+        ctx.fillRect(bx, oy - 12, 18, 20);
+        ctx.strokeStyle = bit ? TEAL : rgba(WHITE, 0.15);
+        ctx.lineWidth = 0.8;
+        ctx.strokeRect(bx, oy - 12, 18, 20);
+        ctx.fillStyle = bit ? '#060810' : rgba(WHITE, 0.3);
+        ctx.font = 'bold 11px "Space Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(bit, bx+9, oy+3);
+      }
+      ctx.globalAlpha = 0.35;
+      ctx.fillStyle = TEAL;
+      ctx.font = '8px "Space Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`= ${this.val}`, ox + this.bits*22/2, oy + 22);
+      ctx.textAlign = 'left';
+      ctx.globalAlpha = 1;
+      ctx.restore();
+    }
+  };
+
+  // ─────────────────────────────────────────────────────
+  // 8. DFS on graph — bottom-right
+  // ─────────────────────────────────────────────────────
+  const DFS = {
+    nodes: [], edges: [], visited: [], stack: [],
+    current: -1, timer: 0, delay: 60,
+    init() {
+      const cx = W - 200, cy = H - 200;
+      this.nodes = [
+        {x: cx,     y: cy-90,  id:0},
+        {x: cx-80,  y: cy-30,  id:1},
+        {x: cx+80,  y: cy-30,  id:2},
+        {x: cx-60,  y: cy+60,  id:3},
+        {x: cx+30,  y: cy+70,  id:4},
+        {x: cx+100, y: cy+20,  id:5},
+      ];
+      this.edges = [[0,1],[0,2],[1,3],[2,4],[2,5],[4,3],[4,5]];
+      this.visited = Array(6).fill(false);
+      this.stack = [0];
+      this.current = -1;
+    },
+    step() {
+      this.timer++;
+      if (this.timer < this.delay) return;
+      this.timer = 0;
+      if (this.stack.length === 0) {
+        setTimeout(() => { this.visited = Array(6).fill(false); this.stack = [0]; this.current = -1; }, 800);
+        return;
+      }
+      const node = this.stack.pop();
+      if (this.visited[node]) return;
+      this.visited[node] = true;
+      this.current = node;
+      const neighbors = this.edges
+        .filter(e => e[0] === node || e[1] === node)
+        .map(e => e[0] === node ? e[1] : e[0])
+        .filter(n => !this.visited[n]);
+      neighbors.forEach(n => this.stack.push(n));
+    },
+    draw() {
+      this.step();
+      ctx.save();
+      ctx.font = '9px "Space Mono", monospace';
+      ctx.fillStyle = rgba(PINK, 0.3);
+      ctx.fillText('DFS TRAVERSAL', this.nodes[0].x - 50, this.nodes[0].y - 110);
+
+      this.edges.forEach(([a, b]) => {
+        const na = this.nodes[a], nb = this.nodes[b];
+        const bothVis = this.visited[a] && this.visited[b];
+        ctx.beginPath();
+        ctx.moveTo(na.x, na.y);
+        ctx.lineTo(nb.x, nb.y);
+        ctx.strokeStyle = bothVis ? rgba(PINK, 0.5) : rgba(WHITE, 0.1);
+        ctx.lineWidth = bothVis ? 1.2 : 0.6;
+        ctx.globalAlpha = 1;
+        ctx.stroke();
+      });
+
+      this.nodes.forEach((n, i) => {
+        const isCurrent = i === this.current;
+        const isVisited = this.visited[i];
+        const col = isCurrent ? PINK : isVisited ? rgba(PINK, 0.6) : rgba(WHITE, 0.25);
+        const r = isCurrent ? 16 : 12;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, r, 0, Math.PI*2);
+        ctx.globalAlpha = isCurrent ? 0.85 : isVisited ? 0.5 : 0.25;
+        ctx.fillStyle = isCurrent ? rgba(PINK, 0.2) : rgba(WHITE, 0.04);
+        ctx.fill();
+        ctx.strokeStyle = col;
+        ctx.lineWidth = isCurrent ? 1.5 : 0.8;
+        ctx.stroke();
+        ctx.fillStyle = isCurrent ? PINK : isVisited ? rgba(PINK, 0.8) : rgba(WHITE, 0.4);
+        ctx.font = `${isCurrent ? 'bold ' : ''}9px "Space Mono", monospace`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.globalAlpha = 1;
+        ctx.fillText(i, n.x, n.y);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+      });
+
+      ctx.globalAlpha = 1;
+      ctx.restore();
+    }
+  };
+  DFS.init();
+
+  // ─────────────────────────────────────────────────────
+  // 9. Scanline grid / memory cells (mid-background)
+  // ─────────────────────────────────────────────────────
+  const GRID = {
+    cols: 0, rows: 0, cells: [],
+    timer: 0,
+    init() {
+      this.cols = Math.floor(W / 48);
+      this.rows = Math.floor(H / 30);
+      this.cells = Array.from({length: this.rows * this.cols}, () => ({
+        lit: Math.random() < 0.04,
+        decay: Math.random(),
+        col: [TEAL, PURPLE, PINK][Math.floor(Math.random()*3)],
+      }));
+    },
+    step() {
+      this.timer++;
+      if (this.timer % 6 === 0) {
+        // randomly flicker a few cells
+        for (let i = 0; i < 3; i++) {
+          const idx = Math.floor(Math.random() * this.cells.length);
+          this.cells[idx].lit = true;
+          this.cells[idx].decay = 1;
+          this.cells[idx].col = [TEAL, PURPLE, PINK][Math.floor(Math.random()*3)];
+        }
+      }
+      this.cells.forEach(c => {
+        if (c.lit) { c.decay -= 0.025; if (c.decay <= 0) c.lit = false; }
+      });
+    },
+    draw() {
+      this.step();
+      ctx.save();
+      this.cells.forEach((c, i) => {
+        if (!c.lit) return;
+        const col = Math.floor(i / this.cols);
+        const row2 = i % this.cols;
+        const x = row2 * 48 + 2, y = col * 30 + 2;
+        ctx.globalAlpha = c.decay * 0.18;
+        ctx.fillStyle = c.col;
+        ctx.fillRect(x, y, 44, 26);
+        ctx.globalAlpha = c.decay * 0.45;
+        ctx.strokeStyle = c.col;
+        ctx.lineWidth = 0.5;
+        ctx.strokeRect(x, y, 44, 26);
+      });
+      ctx.globalAlpha = 1;
+      ctx.restore();
+    }
+  };
+
+  // ── MAIN LOOP ──
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    frame++;
+    if (W !== canvas.width) { GRID.init(); DFS.init(); }
+    GRID.draw();
+    COUNTER.draw();
+    LL.draw();
+    BST.draw();
+    MAT.draw();
+    HASH.draw();
+    STACK.draw();
+    BS.draw();
+    DFS.draw();
+    requestAnimationFrame(loop);
+  }
+  GRID.init();
+  loop();
+})();
+
+// ── CURSOR ──
+const cursor = document.getElementById('cursor-starburst');
+let mx = window.innerWidth/2, my = window.innerHeight/2;
+let cx = mx, cy = my;
+let speedTimeout;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.classList.add('fast');
+  clearTimeout(speedTimeout);
+  speedTimeout = setTimeout(() => cursor.classList.remove('fast'), 200);
+});
+function lerp(a,b,t){ return a+(b-a)*t; }
+function animateCursor() {
+  cx = lerp(cx, mx, 0.18); cy = lerp(cy, my, 0.18);
+  cursor.style.left = cx+'px'; cursor.style.top = cy+'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+// ── SCROLL REVEAL ──
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
